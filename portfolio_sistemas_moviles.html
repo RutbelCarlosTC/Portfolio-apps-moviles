@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Sistemas Móviles</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #F8F8F6;
+            --surface: #FFFFFF;
+            --text: #111110;
+            --muted: #6B6B67;
+            --accent: #2563EB;
+            --accent-light: #EFF6FF;
+            --accent-muted: #BFDBFE;
+            --border: rgba(0,0,0,0.08);
+            --border-strong: rgba(0,0,0,0.14);
+            --tag-bg: #F0EFE8;
+            --tag-text: #3D3D3A;
+        }
+
+        body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--text); }
+
+        .portfolio { min-height: 100vh; }
+
+        /* HEADER */
+        .header {
+            background: var(--surface);
+            border-bottom: 0.5px solid var(--border);
+            padding: 0 2rem;
+            position: sticky; top: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px;
+        }
+        .header-name { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
+        .header-name span { color: var(--accent); }
+        .header-nav { display: flex; gap: 1.5rem; }
+        .header-nav a {
+            font-size: 13px; color: var(--muted); text-decoration: none;
+            transition: color 0.15s;
+        }
+        .header-nav a:hover { color: var(--text); }
+
+        /* HERO */
+        .hero {
+            padding: 5rem 2rem 4rem;
+            max-width: 900px; margin: 0 auto;
+            border-bottom: 0.5px solid var(--border);
+        }
+        .hero-label {
+            font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+            color: var(--accent); text-transform: uppercase; margin-bottom: 1.25rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .hero-label::before {
+            content: ''; width: 24px; height: 1px; background: var(--accent);
+        }
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.1; letter-spacing: -0.02em;
+            margin-bottom: 1.25rem; color: var(--text);
+        }
+        .hero p {
+            font-size: 16px; color: var(--muted); line-height: 1.7;
+            max-width: 520px; font-weight: 300;
+        }
+        .hero-stats {
+            display: flex; gap: 2.5rem; margin-top: 2.5rem;
+        }
+        .stat-num {
+            font-size: 28px; font-weight: 500; letter-spacing: -0.03em; color: var(--text);
+        }
+        .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+        /* FILTERS */
+        .filters-section {
+            max-width: 900px; margin: 0 auto;
+            padding: 2rem 2rem 0;
+        }
+        .filters-row {
+            display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;
+        }
+        .filter-group-label {
+            font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+        }
+        .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pill {
+            padding: 5px 12px; border-radius: 100px;
+            font-size: 12px; font-weight: 400; cursor: pointer;
+            border: 0.5px solid var(--border-strong);
+            background: var(--surface); color: var(--muted);
+            transition: all 0.15s; user-select: none;
+        }
+        .pill:hover { border-color: var(--accent); color: var(--accent); }
+        .pill.active {
+            background: var(--accent); color: white;
+            border-color: var(--accent);
+        }
+
+        /* PROJECTS GRID */
+        .projects-section {
+            max-width: 900px; margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+        }
+        .projects-count {
+            font-size: 12px; color: var(--muted); margin-bottom: 1.25rem;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        /* PROJECT CARD */
+        .card {
+            background: var(--surface);
+            border: 0.5px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+        }
+        .card.hidden { display: none; }
+
+        .card-img {
+            width: 100%; aspect-ratio: 16/10; overflow: hidden;
+            background: linear-gradient(135deg, #E8F0FE 0%, #D1FAE5 100%);
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .card-img-placeholder {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 8px;
+        }
+        .app-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .app-icon img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .card-badge {
+            position: absolute; top: 10px; right: 10px;
+            padding: 3px 9px; border-radius: 100px;
+            font-size: 10px; font-weight: 500; letter-spacing: 0.04em;
+        }
+        .badge-completo { background: rgba(37,99,235,0.1); color: #1D4ED8; }
+        .badge-individual { background: rgba(5,150,105,0.1); color: #065F46; }
+
+        .card-body { padding: 16px; }
+        .card-title {
+            font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+            margin-bottom: 5px; color: var(--text);
+        }
+        .card-desc {
+            font-size: 12.5px; color: var(--muted); line-height: 1.55;
+            margin-bottom: 12px;
+            display: -webkit-box; -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+        .tag {
+            padding: 3px 8px; border-radius: 5px;
+            font-size: 10.5px; font-weight: 400;
+            background: var(--tag-bg); color: var(--tag-text);
+        }
+        .tag.kotlin { background: #FFF7ED; color: #9A3412; }
+        .tag.flutter { background: #EFF6FF; color: #1E40AF; }
+        .tag.java { background: #FEF3C7; color: #92400E; }
+        .tag.firebase { background: #FFF7ED; color: #B45309; }
+        .tag.supabase { background: #ECFDF5; color: #065F46; }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 200;
+            background: rgba(0,0,0,0.45);
+            display: none; align-items: center; justify-content: center;
+            padding: 1.5rem;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--surface);
+            border-radius: 20px;
+            border: 0.5px solid var(--border);
+            max-width: 680px; width: 100%;
+            max-height: 85vh; overflow-y: auto;
+            position: relative;
+        }
+        .modal-close {
+            position: sticky; top: 0;
+            display: flex; justify-content: flex-end;
+            padding: 14px 16px 0; background: var(--surface);
+            z-index: 2;
+        }
+        .close-btn {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--tag-bg); border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; color: var(--muted); transition: background 0.15s;
+        }
+        .close-btn:hover { background: var(--border-strong); }
+
+        .modal-hero {
+            width: 100%; aspect-ratio: 16/8; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .modal-body { padding: 24px 28px 32px; }
+        .modal-category {
+            font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+        }
+        .modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px; letter-spacing: -0.02em;
+            margin-bottom: 12px; color: var(--text); line-height: 1.2;
+        }
+        .modal-desc {
+            font-size: 14px; color: var(--muted); line-height: 1.75;
+            margin-bottom: 24px; font-weight: 300;
+        }
+
+        .modal-section { margin-bottom: 24px; }
+        .modal-section-title {
+            font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
+            padding-bottom: 8px; border-bottom: 0.5px solid var(--border);
+        }
+
+        .arch-tag {
+            display: inline-block; padding: 6px 14px;
+            background: var(--accent-light); color: var(--accent);
+            border-radius: 8px; font-size: 13px; font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .arch-desc { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+        .tech-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+        .tech-pill {
+            padding: 5px 12px; border-radius: 100px;
+            font-size: 12px; border: 0.5px solid var(--border-strong);
+            color: var(--text); background: var(--surface);
+        }
+
+        .features-list { list-style: none; }
+        .features-list li {
+            font-size: 13.5px; color: var(--muted); padding: 7px 0;
+            border-bottom: 0.5px solid var(--border);
+            display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+        }
+        .feat-dot {
+            width: 5px; height: 5px; border-radius: 50%;
+            background: var(--accent); flex-shrink: 0; margin-top: 7px;
+        }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+        }
+        .gallery-img {
+            border-radius: 10px; overflow: hidden;
+            aspect-ratio: 9/16; background: #eee;
+        }
+        .gallery-img img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+<div class="portfolio">
+    <header class="header">
+        <div class="header-name">Portafolio <span>·</span> Ing. de Sistemas</div>
+        <nav class="header-nav">
+            <a href="#">Proyectos</a>
+            <a href="#">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-label">Ingeniería de Sistemas</div>
+        <h1>Aplicaciones móviles<br>que resuelven problemas reales.</h1>
+        <p>Desarrollador enfocado en arquitecturas limpias y experiencias de usuario centradas en el contexto peruano.</p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-num">6</div>
+                <div class="stat-label">Proyectos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">4</div>
+                <div class="stat-label">Tecnologías</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">2</div>
+                <div class="stat-label">Plataformas</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="filters-section">
+        <div class="filters-row">
+            <div class="filter-group">
+                <div class="filter-group-label">Estado</div>
+                <div class="filter-pills" id="cat-filters">
+                    <div class="pill active" data-cat="all">Todos</div>
+                    <div class="pill" data-cat="Completo">Completos</div>
+                    <div class="pill" data-cat="Individual">Individuales</div>
+                </div>
+            </div>
+            <div class="filter-group">
+                <div class="filter-group-label">Tecnología</div>
+                <div class="filter-pills" id="tech-filters">
+                    <div class="pill active" data-tech="all">Todas</div>
+                    <div class="pill" data-tech="Java">Java</div>
+                    <div class="pill" data-tech="Kotlin">Kotlin</div>
+                    <div class="pill" data-tech="Flutter">Flutter</div>
+                    <div class="pill" data-tech="Otros">Otros</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <div class="projects-count" id="count">Mostrando 6 proyectos</div>
+        <div class="projects-grid" id="grid"></div>
+    </section>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+        <div class="modal-close"><button class="close-btn" id="close-btn">✕</button></div>
+        <div class="modal-hero" id="modal-hero"></div>
+        <div class="modal-body">
+            <div class="modal-category" id="modal-cat"></div>
+            <div class="modal-title" id="modal-title"></div>
+            <div class="modal-desc" id="modal-desc"></div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">Arquitectura &amp; Tecnologías</div>
+                <div class="arch-tag" id="modal-arch-tag"></div>
+                <div class="arch-desc" id="modal-arch-desc"></div>
+                <div class="tech-grid" id="modal-techs" style="margin-top:12px;"></div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">Funcionalidades principales</div>
+                <ul class="features-list" id="modal-features"></ul>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">Galería visual</div>
+                <div class="gallery-grid" id="modal-gallery"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const projects = [
+  {
+    id: 1,
+    name: "Edificaciones",
+    shortDesc: "Explora el patrimonio histórico de Arequipa en tu bolsillo.",
+    fullDesc: "Aplicación móvil Android que permite explorar edificaciones históricas de Arequipa, mostrando información cultural, ubicación y contenido multimedia.",
+    category: "Completo",
+    tech: ["Java"],
+    techList: ["Java", "Google Maps API", "Room Database"],
+    arch: "Activities + Fragments",
+    archDesc: "Estructura basada en Activities y Fragments con UI tradicional en XML.",
+    features: ["Mapa interactivo con Google Maps", "Catálogo de edificaciones", "Detalle histórico completo"],
+    // Rutas de imágenes (reemplaza con tus archivos reales)
+    images: ["img/edif_1.jpeg", "img/edif_2.jpeg", "img/edif_3.jpeg", "img/edif_4.jpeg", "img/edif_5.jpeg", "img/edif_6.jpeg"],
+    icon: "img/edif_1.jpeg",
+    heroGrad: "linear-gradient(135deg,#FEF3C7 0%,#FDE68A 100%)"
+  },
+  {
+    id: 2,
+    name: "Panic Shield",
+    shortDesc: "Alertas de emergencia multicanal ante inseguridad ciudadana.",
+    fullDesc: "PanicShield 2.0 permite generar alertas de pánico rápidas utilizando SMS y Bluetooth BLE.",
+    category: "Completo",
+    tech: ["Kotlin"],
+    techList: ["Kotlin", "Jetpack Compose", "Hilt", "Supabase"],
+    arch: "MVVM + Clean Architecture",
+    archDesc: "Arquitectura desacoplada con inyección de dependencias mediante Hilt.",
+    features: ["Alerta vía Bluetooth BLE", "Ubicación GPS en tiempo real", "Historial en Supabase"],
+    images: ["img/panic_1.jpg", "img/panic_2.jpg", "img/panic_3.jpg", "img/panic_4.jpg", "img/panic_5.jpg", "img/panic_6.jpg", "img/panic_7.jpg"],
+    icon: "img/panic_1.jpg",
+    heroGrad: "linear-gradient(135deg,#FEE2E2 0%,#FECACA 100%)"
+  },
+  {
+    id: 3,
+    name: "Drive Safe",
+    shortDesc: "Monitoreo de conducción segura con IoT.",
+    fullDesc: "DriveSafe detecta eventos de conducción peligrosa mediante sensores IoT y sincroniza con Firebase.",
+    category: "Completo",
+    tech: ["Flutter"],
+    techList: ["Flutter", "Firebase", "Mapbox", "MQTT"],
+    arch: "Clean Architecture (3 capas)",
+    archDesc: "Organizado en Presentación, Dominio y Datos para escalabilidad.",
+    features: ["Detección de frenazos bruscos", "Mapa de rutas históricas", "Sincronización MQTT"],
+    images: ["img/drive_1.jpeg", "img/drive_2.jpeg", "img/drive_3.jpeg", "img/drive_4.jpeg"],
+    icon: "img/drive_1.jpeg",
+    heroGrad: "linear-gradient(135deg,#DBEAFE 0%,#BFDBFE 100%)"
+  },
+  {
+    id: 4,
+    name: "UNSA Credit System",
+    shortDesc: "Sistema de crédito social universitario.",
+    fullDesc: "Motiva a los estudiantes a mantener conductas ejemplares mediante un ranking y recompensas.",
+    category: "Completo",
+    tech: ["Flutter"],
+    techList: ["Flutter", "Firebase Firestore", "Material 3"],
+    arch: "Arquitectura por capas",
+    archDesc: "Diseño modular con Firebase como backend centralizado.",
+    features: ["Dashboard con gráfico de radar", "Tienda de recompensas", "Ranking académico"],
+    images: ["img/unsa_1.png", "img/unsa_2.png", "img/unsa_3.png", "img/unsa_4.png"],
+    icon: "img/unsa_1.png",
+    heroGrad: "linear-gradient(135deg,#ECFDF5 0%,#A7F3D0 100%)"
+  },
+  {
+    id: 5,
+    name: "Chat con MQTT",
+    shortDesc: "Chat en tiempo real ligero con HiveMQ.",
+    fullDesc: "Mensajería instantánea utilizando el protocolo ligero MQTT para bajo consumo de datos.",
+    category: "Individual",
+    tech: ["Kotlin"],
+    techList: ["Kotlin", "MQTT", "Eclipse Paho"],
+    arch: "Cliente-Broker (MQTT)",
+    archDesc: "Arquitectura basada en el patrón publicador-suscriptor (pub/sub).",
+    features: ["Conexión a broker HiveMQ", "Suscripción a tópicos", "Mensajería en tiempo real"],
+    images: ["img/chat_1.jpeg", "img/chat_2.jpeg"],
+    icon: "img/chat_1.jpeg",
+    heroGrad: "linear-gradient(135deg,#E0E7FF 0%,#C7D2FE 100%)"
+  },
+  {
+    id: 6,
+    name: "SumaqTec",
+    shortDesc: "Sistema POS con inventario offline-first.",
+    fullDesc: "Gestión de ventas e inventario con sincronización automática a la nube.",
+    category: "Individual",
+    tech: ["Kotlin"],
+    techList: ["Jetpack Compose", "Room", "Supabase", "WorkManager"],
+    arch: "MVVM + Clean (simplificada)",
+    archDesc: "Capa de sincronización NetworkBoundResource para trabajo offline.",
+    features: ["Escaneo de código de barras", "Reportes de ventas", "Sincronización en background"],
+    images: ["img/sumaq_1.jpeg", "img/sumaq_2.jpeg", "img/sumaq_3.jpeg"],
+    icon: "img/sumaq_1.jpeg",
+    heroGrad: "linear-gradient(135deg,#ECFDF5 0%,#D1FAE5 100%)"
+  }
+];
+
+function tagClass(t) {
+  const low = t.toLowerCase();
+  if(low.includes("kotlin")) return "kotlin";
+  if(low.includes("flutter")) return "flutter";
+  if(low.includes("java")) return "java";
+  if(low.includes("firebase")) return "firebase";
+  if(low.includes("supabase")) return "supabase";
+  return "";
+}
+
+function buildCards() {
+  const grid = document.getElementById("grid");
+  projects.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.id = p.id;
+    const badge = p.category === "Completo" ? `<div class="card-badge badge-completo">Grupal</div>` : `<div class="card-badge badge-individual">Individual</div>`;
+    const tags = p.tech.map(t=>`<span class="tag ${tagClass(t)}">${t}</span>`).join("");
+    card.innerHTML = `
+      <div class="card-img" style="background:${p.heroGrad};">
+        <div class="card-img-placeholder">
+          <div class="app-icon"><img src="${p.icon}" alt="Icon"></div>
+        </div>
+        ${badge}
+      </div>
+      <div class="card-body">
+        <div class="card-title">${p.name}</div>
+        <div class="card-desc">${p.shortDesc}</div>
+        <div class="card-tags">${tags}</div>
+      </div>
+    `;
+    card.addEventListener("click",()=>openModal(p));
+    grid.appendChild(card);
+  });
+}
+
+function openModal(p) {
+  document.getElementById("modal-cat").textContent = p.category === "Completo" ? "Proyecto Grupal Completo" : "Proyecto Individual";
+  document.getElementById("modal-title").textContent = p.name;
+  document.getElementById("modal-desc").textContent = p.fullDesc;
+  document.getElementById("modal-arch-tag").textContent = p.arch;
+  document.getElementById("modal-arch-desc").textContent = p.archDesc;
+
+  const hero = document.getElementById("modal-hero");
+  hero.style.background = p.heroGrad;
+  hero.innerHTML = `<img src="${p.images[0]}" alt="Hero">`;
+
+  const techs = document.getElementById("modal-techs");
+  techs.innerHTML = p.techList.map(t=>`<span class="tech-pill">${t}</span>`).join("");
+
+  const feats = document.getElementById("modal-features");
+  feats.innerHTML = p.features.map(f=>`<li><span class="feat-dot"></span><span>${f}</span></li>`).join("");
+
+  const gal = document.getElementById("modal-gallery");
+  gal.innerHTML = p.images.map(img => `<div class="gallery-img"><img src="${img}" alt="Screenshot"></div>`).join("");
+
+  document.getElementById("modal-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("modal-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// Iniciar
+buildCards();
+
+// Filtros y Eventos
+let activeCat = "all";
+let activeTech = "all";
+
+function renderGrid() {
+  const cards = document.querySelectorAll(".card");
+  let shown = 0;
+  cards.forEach(card => {
+    const p = projects.find(x=>x.id == card.dataset.id);
+    const catM = activeCat === "all" || p.category === activeCat;
+    const techM = activeTech === "all" || p.tech.includes(activeTech) || (activeTech === "Otros" && !["Java","Kotlin","Flutter"].some(t=>p.tech.includes(t)));
+    const show = catM && techM;
+    card.classList.toggle("hidden", !show);
+    if(show) shown++;
+  });
+  document.getElementById("count").textContent = `Mostrando ${shown} proyecto${shown!==1?"s":""}`;
+}
+
+document.getElementById("cat-filters").addEventListener("click", e => {
+  const pill = e.target.closest(".pill");
+  if(!pill) return;
+  document.querySelectorAll("#cat-filters .pill").forEach(p=>p.classList.remove("active"));
+  pill.classList.add("active");
+  activeCat = pill.dataset.cat;
+  renderGrid();
+});
+
+document.getElementById("tech-filters").addEventListener("click", e => {
+  const pill = e.target.closest(".pill");
+  if(!pill) return;
+  document.querySelectorAll("#tech-filters .pill").forEach(p=>p.classList.remove("active"));
+  pill.classList.add("active");
+  activeTech = pill.dataset.tech;
+  renderGrid();
+});
+
+document.getElementById("close-btn").addEventListener("click", closeModal);
+document.getElementById("modal-overlay").addEventListener("click", e => {
+  if(e.target.id === "modal-overlay") closeModal();
+});
+</script>
+
+</body>
+</html>
