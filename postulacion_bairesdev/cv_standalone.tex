@@ -1,0 +1,165 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{geometry}
+\geometry{
+    top=1.5cm,
+    bottom=1.5cm,
+    left=1.8cm,
+    right=1.8cm,
+    headheight=14pt
+}
+
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\definecolor{brandblue}{RGB}{15, 23, 42}
+\definecolor{accentblue}{RGB}{37, 99, 235}
+\definecolor{darktext}{RGB}{30, 41, 59}
+\definecolor{subtletext}{RGB}{100, 116, 139}
+\definecolor{tagbg}{RGB}{241, 245, 249}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=brandblue,
+    urlcolor=accentblue,
+    citecolor=brandblue,
+    pdfauthor={Rutbel Carlos Ttito Campos},
+    pdftitle={CV - Rutbel Carlos Ttito Campos - Kotlin Mobile Developer},
+    pdfsubject={Curriculum Vitae para BairesDev - Kotlin Mobile Developer}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{subtletext}\bfseries Rutbel Carlos Ttito Campos}
+\fancyhead[R]{\footnotesize\color{subtletext} Kotlin Mobile Developer (Android)}
+\fancyfoot[C]{\footnotesize\color{subtletext} Página \thepage\ de 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}
+  {\large\bfseries\color{brandblue}}
+  {}{0pt}{}
+  [{\color{accentblue}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1.5pt, parsep=0.5pt, topsep=2pt}
+\newcommand{\techpill}[1]{\colorbox{tagbg}{\scriptsize\bfseries\color{darktext}#1}\hspace{2pt}}
+
+\begin{document}
+
+\begin{center}
+    {\Huge\bfseries\color{brandblue} Rutbel Carlos Ttito Campos}\\[0.12cm]
+    {\large\bfseries\color{accentblue} Kotlin Mobile Developer \ \textbar\  Android Software Engineer}\\[0.15cm]
+    {\footnotesize\color{darktext}
+        Arequipa, Perú (Disponible Remoto) \ \textbar\ \ 
+        \textbf{Email:} \href{mailto:rttitoca@unsa.edu.pe}{rttitoca@unsa.edu.pe} \ \textbar\ \ 
+        \textbf{Tel/WhatsApp:} \href{https://wa.me/51925295756}{+51 925 295 756}\\[0.05cm]
+        \textbf{LinkedIn:} \href{https://www.linkedin.com/in/carlos-ttito-campos/}{linkedin.com/in/carlos-ttito-campos} \ \textbar\ \ 
+        \textbf{GitHub:} \href{https://github.com/RutbelCarlosTC}{github.com/RutbelCarlosTC} \ \textbar\ \ 
+        \textbf{Portafolio:} \href{https://github.com/RutbelCarlosTC/Portfolio-apps-moviles}{Portfolio Móvil}
+    }
+\end{center}
+
+\vspace{-6pt}
+\noindent\rule{\linewidth}{0.8pt}
+
+\section{Perfil Profesional}
+Ingeniero de Sistemas de la Universidad Nacional de San Agustín (UNSA) especializado en desarrollo móvil nativo Android con \textbf{Kotlin} y ecosistemas multiplataforma. Más de 3 años de experiencia diseñando e implementando aplicaciones móviles robustas bajo \textbf{Clean Architecture}, \textbf{MVVM}, y \textbf{Jetpack Compose}. Historial comprobado de despliegue de soluciones en \textbf{Google Play Store}, diseño de arquitecturas con persistencia \textbf{Offline-First} (Room, Hive), integración de hardware IoT (BLE, GPS, MQTT) y sincronización reactiva en la nube (Supabase, Firebase). Nivel de \textbf{inglés avanzado (C1)} para comunicación y entrega de alto valor en equipos remotos globales de ingeniería.
+
+\section{Habilidades Técnicas y Competencias}
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+    \item \textbf{Lenguajes:} Kotlin (Avanzado, Coroutines, Flow), Java, Dart, TypeScript, SQL.
+    \item \textbf{Desarrollo Android Nativo:} Android SDK, Jetpack Compose, Material Design 3, Activities, Fragments, ViewModel, LiveData, StateFlow, Android WorkManager, CameraX, Fused Location Provider, Bluetooth Low Energy (BLE GATT).
+    \item \textbf{Arquitectura y Buenas Prácticas:} Clean Architecture (3 Capas: Presentation, Domain, Data), MVVM, BLoC, Repository Pattern, Inyección de Dependencias con \textbf{Hilt/Dagger}, Principios SOLID, Programación Reactiva, Modularización.
+    \item \textbf{Persistencia y Backend Cloud:} Room SQLite Database (SSOT), Supabase (PostgreSQL Realtime), Firebase (Cloud Firestore, Firebase Auth, Realtime DB), Hive NoSQL, RESTful APIs, JSON, Protocolo MQTT (Eclipse Paho Broker).
+    \item \textbf{Testing, Herramientas y DevOps:} Git, GitHub, Android Studio, Gradle (KTS), Google Play Console, Postman, CI/CD, EAS Build, Metodologías Ágiles (Scrum, Kanban), Code Reviews.
+    \item \textbf{Idiomas:} Español (Nativo), \textbf{Inglés (Avanzado C1 / Fluidez Profesional Técnica y Conversacional)}.
+\end{itemize}
+
+\section{Experiencia y Aplicaciones Publicadas en Producción}
+
+\textbf{\large ConoceT --- Test Vocacional (CEPRUNSA)} \hfill {\footnotesize\color{subtletext}\textbf{2024 -- 2026}}\\
+\textit{Desarrollador Móvil Integral} \hfill \techpill{Flutter}\techpill{Dart}\techpill{Hive NoSQL}\techpill{Firebase}\techpill{Google Play}
+\begin{itemize}
+    \item Diseñé e implementé la aplicación móvil oficial de evaluación psicométrica para postulantes del Centro Preuniversitario de la UNSA (CEPRUNSA), activa y publicada en \textbf{Google Play Store} (\texttt{com.ceprunsa.conocet}).
+    \item Implementé arquitectura \textbf{Offline-First} con \textbf{Hive NoSQL}, permitiendo responder cuestionarios extensos en tres dimensiones psicométricas sin requerir conectividad y con sincronización diferida a Cloud Firestore al reconectar.
+    \item Construí paneles analíticos interactivos con \texttt{fl\_chart} para el desglose visual de afinidades profesionales y recomendaciones de carrera.
+    \item \textbf{Resultado:} Cero pérdida de sesiones de tests ante caídas de red y adopción activa por cientos de estudiantes.
+    \item \textbf{Enlace Google Play:} \url{https://play.google.com/store/apps/details?id=com.ceprunsa.conocet}
+\end{itemize}
+
+\vspace{3pt}
+\textbf{\large UNSA Market --- Marketplace Universitario} \hfill {\footnotesize\color{subtletext}\textbf{2024 -- 2025}}\\
+\textit{Desarrollador Mobile Full-Stack} \hfill \techpill{React Native}\techpill{TypeScript}\techpill{Firebase}\techpill{Expo}\techpill{Google Play}
+\begin{itemize}
+    \item Lideré el desarrollo y despliegue en \textbf{Google Play Store} (\texttt{com.unsa.market}) del marketplace móvil de compra/venta de artículos y servicios académicos para la comunidad estudiantil de la UNSA.
+    \item Arquitecturé la navegación modular con React Navigation, autenticación federada con Firebase Auth y modelado de transacciones seguras en Cloud Firestore con optimización de subida de imágenes a través de ImgBB API.
+    \item Integré pasarela directa de mensajería comercial con WhatsApp URI Scheme y sistema de alertas push con Expo Notifications.
+    \item \textbf{Enlace Google Play:} \url{https://play.google.com/store/apps/details?id=com.unsa.market}
+\end{itemize}
+
+\newpage
+
+\section{Proyectos de Ingeniería Android Nativa \& Arquitectura Limpia}
+
+\textbf{\large Panic Shield 2.0 --- Plataforma de Emergencia BLE, GPS y Supabase} \hfill {\footnotesize\color{subtletext}\textbf{2025}}\\
+\textit{Líder Técnico y Desarrollador Android Nativo} \hfill \techpill{Kotlin}\techpill{Jetpack Compose}\techpill{Clean Arch}\techpill{Hilt}\techpill{BLE}
+\begin{itemize}
+    \item Arquitecturé la aplicación bajo \textbf{MVVM + Clean Architecture en 3 capas} (\textit{Presentation, Domain, Data}) e inyección de dependencias con \textbf{Hilt}, garantizando código altamente testeable y desacoplado.
+    \item Desarrollé la interfaz 100\% declarativa con \textbf{Jetpack Compose}, aplicando estados reactivos mediante \textbf{StateFlow} y Coroutines.
+    \item Diseñé el controlador de comunicación periférica \textbf{Bluetooth Low Energy (BLE)} con protocolo GATT para recepción de alertas discretas desde pulsadores externos, con geolocalización precisa vía Fused Location Provider y sincronización en tiempo real con Supabase.
+    \item Implementé canal de contingencia con envío automático de SMS ante pérdida de datos celulares.
+    \item \textbf{Enlace GitHub:} \url{https://github.com/RutbelCarlosTC}
+\end{itemize}
+
+\vspace{3pt}
+\textbf{\large SumaqTec POS --- Punto de Venta Móvil con Sincronización Offline-First} \hfill {\footnotesize\color{subtletext}\textbf{2025}}\\
+\textit{Desarrollador Android Nativo} \hfill \techpill{Kotlin}\techpill{Room DB}\techpill{WorkManager}\techpill{ML Kit}\techpill{Compose}
+\begin{itemize}
+    \item Construí un sistema de punto de venta y control de stock para pymes comerciales basado en el principio \textbf{Single Source of Truth (SSOT)}, donde la UI de Jetpack Compose únicamente observa la base de datos local SQLite mediante \textbf{Room DB}.
+    \item Diseñé tareas de sincronización asíncrona en segundo plano con \textbf{Android WorkManager}, garantizando transacciones atómicas con la base de datos remota Supabase al restablecer la conectividad.
+    \item Integré escáner de códigos de barras de alta velocidad (<100 ms) combinando la cámara mediante \textbf{CameraX} y modelos de visión artificial de \textbf{Google ML Kit Barcode Scanning}.
+    \item \textbf{Enlace GitHub:} \url{https://github.com/RutbelCarlosTC}
+\end{itemize}
+
+\vspace{3pt}
+\textbf{\large Chat IoT con MQTT --- Mensajería Ultraliviana de Bajo Ancho de Banda} \hfill {\footnotesize\color{subtletext}\textbf{2024}}\\
+\textit{Desarrollador Android y Protocolos de Red} \hfill \techpill{Kotlin}\techpill{MQTT Protocol}\techpill{Android Services}\techpill{Coroutines}
+\begin{itemize}
+    \item Desarrollé una solución de mensajería instantánea nativa en Kotlin sobre protocolo \textbf{MQTT} conectada a broker en la nube HiveMQ con cifrado TLS, diseñada para zonas con conectividad celular inestable (2G/3G).
+    \item Reduje el consumo de batería y transferencia de datos en más de un 60\% frente a arquitecturas HTTP/REST convencionales, implementando un \textit{Android Foreground Service} con reconexión automática y niveles de calidad de servicio (QoS 1).
+    \item \textbf{Enlace GitHub:} \url{https://github.com/RutbelCarlosTC}
+\end{itemize}
+
+\section{Educación y Formación Académica}
+
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{Universidad Nacional de San Agustín de Arequipa (UNSA)} & \textbf{Arequipa, Perú} \\
+    \textit{Bachiller en Ingeniería de Sistemas} & \textit{2021 -- 2026} \\
+    \multicolumn{2}{@{}p{\textwidth}@{}}{\footnotesize Énfasis en Arquitectura de Software, Computación Móvil y Distribuida, Redes y Sistemas Operativos.}
+\end{tabularx}
+
+\section{Certificaciones y Competencias Profesionales}
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+    \item \textbf{Android Certified Professional / Modern Android Development:} Dominio de Jetpack Compose, Coroutines, StateFlow y Clean Architecture con Kotlin.
+    \item \textbf{Inglés Profesional Avanzado (C1):} Capacidad total para debatir requerimientos técnicos complejos, realizar code reviews asíncronos y documentar arquitecturas en inglés para empresas de EE.UU.
+    \item \textbf{Cultura de Ingeniería Top 1\%:} Orientación a excelencia de código, optimización de algoritmos, refactorización continua, pruebas automatizadas y trabajo autónomo 100\% remoto.
+\end{itemize}
+
+\vspace{8pt}
+\begin{center}
+    \footnotesize\color{subtletext}
+    \textit{Referencias y demostraciones de código disponibles en \href{https://github.com/RutbelCarlosTC}{github.com/RutbelCarlosTC}.}
+\end{center}
+
+\end{document}

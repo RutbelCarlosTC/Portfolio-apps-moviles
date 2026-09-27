@@ -1,0 +1,686 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- PAQUETES ESENCIALES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{geometry}
+\geometry{
+    top=2.2cm,
+    bottom=2.2cm,
+    left=2.2cm,
+    right=2.2cm,
+    headheight=14pt
+}
+
+\usepackage{mathptmx} % Tipografía legible y profesional
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{public/img/}{img/}} % Búsqueda de capturas en ambas carpetas
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% --- DEFINICIÓN DE COLORES CORPORATIVOS Y MODERNOS ---
+\definecolor{primary}{RGB}{26, 54, 93}       % Azul marino profundo institucional
+\definecolor{secondary}{RGB}{197, 48, 48}    % Granate / Tinto UNSA
+\definecolor{accent}{RGB}{43, 108, 176}      % Azul moderno
+\definecolor{darktext}{RGB}{33, 37, 41}      % Gris oscuro para lectura
+\definecolor{subtle}{RGB}{108, 117, 125}     % Gris neutro
+\definecolor{bglight}{RGB}{248, 249, 250}    % Fondo claro para tarjetas
+\definecolor{tagbg}{RGB}{237, 242, 247}      % Fondo para etiquetas técnicas
+\definecolor{success}{RGB}{39, 103, 73}      % Verde sobrio para logros / producción
+
+% --- CONFIGURACIÓN DE HIPERVÍNCULOS ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    filecolor=primary,
+    urlcolor=accent,
+    citecolor=primary,
+    pdfauthor={Rutbel Carlos Ttito Campos},
+    pdftitle={Portafolio de Proyectos - Desarrollo de Aplicaciones Móviles},
+    pdfsubject={Prácticas Pre Profesionales - Ingeniería de Sistemas UNSA},
+    pdfkeywords={Android, Flutter, Kotlin, React Native, Portafolio, Mobile Apps, UNSA}
+}
+
+% --- ESTILO DE ENCABEZADOS Y PIES DE PÁGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtle}\itshape Portafolio de Proyectos --- Sistemas Móviles}
+\fancyhead[R]{\small\color{subtle} Rutbel Carlos Ttito Campos}
+\fancyfoot[C]{\small\color{subtle}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- FORMATO DE SECCIONES ---
+\titleformat{\section}
+  {\Large\bfseries\color{primary}}
+  {\thesection.}{0.8em}{}
+  [{\color{accent}\titlerule[1pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{primary}}
+  {\thesubsection}{0.8em}{}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, parsep=1pt}
+
+% --- CAJA ESTILIZADA PARA METADATOS DEL PROYECTO ---
+\newtcolorbox{projectbox}[1]{
+    enhanced,
+    colback=white,
+    colframe=primary,
+    arc=3mm,
+    boxrule=1pt,
+    title={\bfseries\large #1},
+    coltitle=white,
+    colbacktitle=primary,
+    attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={arc=2mm, boxrule=0.5pt, colframe=primary},
+    before skip=14pt,
+    after skip=14pt,
+    breakable
+}
+
+\newtcolorbox{summarybox}{
+    enhanced,
+    colback=bglight,
+    colframe=tagbg,
+    arc=2mm,
+    boxrule=0.8pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    breakable
+}
+
+% Comando de etiqueta técnica
+\newcommand{\techbadge}[1]{\colorbox{tagbg}{\footnotesize\bfseries\color{darktext}#1}\hspace{2pt}}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA INSTITUCIONAL
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    
+    {\Large\scshape\bfseries Universidad Nacional de San Agustín de Arequipa}\\[0.3cm]
+    {\large\scshape Facultad de Ingeniería de Producción y Servicios}\\[0.2cm]
+    {\large\scshape Escuela Profesional de Ingeniería de Sistemas}\\[1.5cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.4cm]
+    {\huge\bfseries\color{primary} Portafolio Técnico de Proyectos}\\[0.3cm]
+    {\Large\bfseries\color{secondary} Desarrollo de Aplicaciones Móviles \& Sistemas Distribuidos}\\[0.2cm]
+    \rule{\linewidth}{1.2pt}\\[1.5cm]
+
+    \begin{tcolorbox}[colback=bglight, colframe=primary, arc=2mm, width=0.9\linewidth]
+        \centering
+        \textbf{Documento de Presentación de Trabajos Seleccionados}\\[0.2cm]
+        \small Cumplimiento de requerimientos de competencias técnicas en arquitectura, desarrollo móvil nativo/multiplataforma, integración IoT y despliegue a producción.
+    \end{tcolorbox}
+
+    \vfill
+
+    \begin{flushleft}
+        \textbf{Estudiante / Autor:} Rutbel Carlos Ttito Campos\\
+        \textbf{Área de Especialidad:} Desarrollo Móvil (Android, Flutter, React Native, IoT)\\
+        \textbf{Institución:} Universidad Nacional de San Agustín (UNSA)\\
+        \textbf{Correo Institucional:} \href{mailto:rttitoca@unsa.edu.pe}{rttitoca@unsa.edu.pe}\\
+        \textbf{Perfil de GitHub:} \href{https://github.com/RutbelCarlosTC}{github.com/RutbelCarlosTC}\\
+        \textbf{LinkedIn:} \href{https://www.linkedin.com/in/carlos-ttito-campos/}{linkedin.com/in/carlos-ttito-campos}\\
+        \textbf{Teléfono / WhatsApp:} +51 925 295 756
+    \end{flushleft}
+
+    \vspace{0.8cm}
+    {\large Arequipa, Perú --- 2026}
+\end{titlepage}
+
+% ==============================================================================
+% RESUMEN EJECUTIVO Y PERFIL
+% ==============================================================================
+\section{Perfil Profesional y Resumen Ejecutivo}
+
+Estudiante avanzado de Ingeniería de Sistemas de la Universidad Nacional de San Agustín (UNSA), especializado en el ciclo de vida completo de aplicaciones móviles nativas y multiplataforma. Experiencia demostrada en la implementación de arquitecturas escalables y limpias (\textbf{Clean Architecture}, \textbf{MVVM}, \textbf{BLoC}), sistemas con tolerancia a fallos y diseño \textbf{Offline-First}, e integración de hardware con comunicación en tiempo real (\textbf{BLE}, \textbf{MQTT}, \textbf{GPS}).
+
+\vspace{0.3cm}
+\begin{summarybox}
+    \begin{tabularx}{\textwidth}{X X X X}
+        \textbf{8+ Proyectos} & \textbf{2 en Producción} & \textbf{4 Ecosistemas} & \textbf{IoT \& Cloud} \\
+        \footnotesize Android, Flutter, React Native, Java & \footnotesize Publicadas en Google Play Store & \footnotesize Kotlin, Flutter, React Native, Java & \footnotesize Firebase, Supabase, BLE, MQTT, GPS \\
+    \end{tabularx}
+\end{summarybox}
+
+\vspace{0.3cm}
+El presente documento reúne los trabajos seleccionados más representativos desarrollados a lo largo de la trayectoria académica y práctica, detallando objetivos, responsabilidades individuales, arquitecturas técnicas, resultados obtenidos y enlaces de consulta.
+
+\newpage
+
+% ==============================================================================
+% SECCIÓN DE TRABAJOS SELECCIONADOS
+% ==============================================================================
+\section{Presentación de Trabajos Seleccionados}
+
+% ------------------------------------------------------------------------------
+% PROYECTO 1: CONOCET (EN GOOGLE PLAY)
+% ------------------------------------------------------------------------------
+\subsection{ConoceT --- Aplicación Móvil de Orientación Vocacional}
+
+\begin{projectbox}{1. ConoceT --- Test Vocacional (CEPRUNSA)}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Cross-Platform (Flutter / Android) & \textbf{Modalidad:} & Proyecto Individual \\
+        \textbf{Estado:} & \textcolor{success}{\bfseries En Producción (Google Play Store)} & \textbf{Rol Principal:} & Desarrollador Móvil Integral \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Aplicación móvil multiplataforma desarrollada en conjunto con la Dirección de CEPRUNSA para guiar a postulantes y estudiantes preuniversitarios en su orientación vocacional. La solución implementa instrumentos psicométricos estandarizados en tres dimensiones clave: \textit{Preferencias Profesionales}, \textit{Características de Personalidad} y \textit{Hábitos de Estudio}, proporcionando resultados analíticos instantáneos, gráficos de afinidad y trazabilidad histórica de intentos.
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Diseño de Arquitectura y Lógica de Negocio:} Diseñé y desarrollé la aplicación desacoplando la interfaz de usuario, los motores de cálculo psicométrico y la capa de almacenamiento.
+        \item \textbf{Estrategia Offline-First:} Implementé el almacenamiento local de alta velocidad utilizando \textbf{Hive} (NoSQL), permitiendo guardar respuestas de tests extensos y reanudarlos sin conexión a internet.
+        \item \textbf{Sincronización en la Nube:} Creé un servicio de sincronización en segundo plano con \textbf{Cloud Firestore} que detecta disponibilidad de red para respaldar resultados e historiales.
+        \item \textbf{Visualización Gráfica:} Integré \textbf{fl\_chart} para generar diagramas visuales y desgloses porcentuales por áreas de conocimiento.
+        \item \textbf{Despliegue y Publicación:} Gestioné el firmado del APK/AAB, cumplimiento de políticas de privacidad y publicación oficial en Google Play Store bajo la cuenta institucional de CEPRUNSA.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Lenguaje y Framework:} Dart, Flutter SDK.
+        \item \textbf{Persistencia y Backend:} Hive Database (Local NoSQL), Firebase Core, Cloud Firestore, Shared Preferences.
+        \item \textbf{Visualización y UI:} Material Design 3, \texttt{fl\_chart}, soporte temático dinámico.
+        \item \textbf{Herramientas y Control de Calidad:} Git, GitHub, Android Studio, Google Play Console.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item \textbf{Publicación Exitosa:} La aplicación se encuentra activa y disponible al público general en Google Play Store con código de paquete \texttt{com.ceprunsa.conocet}.
+        \item \textbf{Impacto:} Empleada activamente por postulantes de CEPRUNSA para evaluar su vocación profesional con cero reportes de pérdida de datos ante caídas de conexión.
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Google Play Store:} \url{https://play.google.com/store/apps/details?id=com.ceprunsa.conocet}
+        \item \textbf{Perfil de Desarrollador:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.23\textwidth]{conocet_1.png}\hfill
+    \includegraphics[width=0.23\textwidth]{conocet_3.png}\hfill
+    \includegraphics[width=0.23\textwidth]{conocet_4.png}\hfill
+    \includegraphics[width=0.23\textwidth]{conocet_5.png}
+    \caption{Capturas reales de ConoceT: Bienvenida, evaluación interactiva, reporte de afinidades e historial.}
+\end{figure}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% PROYECTO 2: UNSA MARKET (EN GOOGLE PLAY)
+% ------------------------------------------------------------------------------
+\subsection{UNSA Market --- Marketplace Universitario en Producción}
+
+\begin{projectbox}{2. UNSA Market (En Google Play Store)}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Multiplataforma (Android, iOS, Web via Expo) & \textbf{Modalidad:} & Proyecto Completo \\
+        \textbf{Estado:} & \textcolor{success}{\bfseries En Producción (Google Play Store)} & \textbf{Rol Principal:} & Desarrollador Mobile Full-Stack \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Plataforma móvil de comercio universitario diseñada para facilitar el intercambio de productos (libros, calculadoras, indumentaria, proyectos) y servicios académicos dentro de la comunidad de la Universidad Nacional de San Agustín. Dispone de catálogos categorizados, sistema de reputación de vendedores, autenticación institucional y canal directo de contacto mediante la API de WhatsApp.
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Desarrollo Frontend Multiplataforma:} Diseñé y codifiqué las vistas completas y flujos de usuario utilizando \textbf{React Native} con tipado estricto en \textbf{TypeScript}.
+        \item \textbf{Navegación Fluida:} Implementé la arquitectura de navegación por pestañas y pilas jerárquicas con \textbf{React Navigation}.
+        \item \textbf{Gestión de Datos y Multimedia:} Configuré la autenticación con \textbf{Firebase Auth}, modelé la base de datos distribuida en \textbf{Cloud Firestore} y estructuré el pipeline de compresión y subida de hasta 5 imágenes por anuncio integrando la API de \textbf{ImgBB}.
+        \item \textbf{Notificaciones Push:} Configuré el sistema de alertas móviles y notificaciones push mediante \textbf{Expo Notifications}.
+        \item \textbf{Publicación en Tienda:} Preparé la compilación de producción mediante EAS Build (\textit{Expo Application Services}) y gestioné la homologación en Google Play Store.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Frontend:} TypeScript, React Native, Expo SDK, React Navigation.
+        \item \textbf{Backend \& Cloud:} Firebase Authentication, Cloud Firestore, Expo Push Services.
+        \item \textbf{APIs \& Servicios Externos:} ImgBB Cloud API, WhatsApp Click-to-Chat URI Scheme.
+        \item \textbf{Metodología:} Desarrollo iterativo por componentes funcionales y Hooks reactivos.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item \textbf{Despliegue a Producción:} Publicación oficial y verificada en Google Play Store con identificador de paquete \texttt{com.unsa.market}.
+        \item \textbf{Transacciones Reales:} Plataforma estable que permite a la comunidad universitaria publicar, consultar anuncios y coordinar compras seguras en campus.
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Google Play Store:} \url{https://play.google.com/store/apps/details?id=com.unsa.market}
+        \item \textbf{Repositorio / Código:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.23\textwidth]{market_1.png}\hfill
+    \includegraphics[width=0.23\textwidth]{market_3.png}\hfill
+    \includegraphics[width=0.23\textwidth]{market_4.png}\hfill
+    \includegraphics[width=0.23\textwidth]{market_5.png}
+    \caption{Capturas reales de UNSA Market: Portada, catálogo de anuncios, detalle de publicación y perfil con reseñas.}
+\end{figure}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% PROYECTO 3: PANIC SHIELD 2.0 (BLE + GPS + SUPABASE)
+% ------------------------------------------------------------------------------
+\subsection{Panic Shield 2.0 --- Sistema de Emergencia BLE y Geolocalización}
+
+\begin{projectbox}{3. Panic Shield 2.0}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Android Nativo (Kotlin) & \textbf{Modalidad:} & Proyecto Grupal \\
+        \textbf{Estado:} & Finalizado y Validado & \textbf{Rol Principal:} & Líder Técnico y Desarrollador Android \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Solución integral de seguridad ciudadana orientada a situaciones de alto riesgo personal. Permite emitir alertas de auxilio de forma silenciosa e inmediata mediante el emparejamiento con dispositivos físicos vía \textbf{Bluetooth Low Energy (BLE)}, sincronizando en tiempo real las coordenadas satelitales del usuario con contactos de confianza y cuadrantes de emergencia a través de Supabase, e implementando un canal de contingencia vía SMS.
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Arquitectura de Software:} Diseñé e implementé la estructura del proyecto bajo \textbf{Clean Architecture} en 3 capas (\textit{Presentation}, \textit{Domain}, \textit{Data}) con inyección de dependencias mediante \textbf{Hilt}.
+        \item \textbf{Integración de Hardware BLE:} Desarrollé el controlador de comunicación periférica Bluetooth GATT, gestionando escaneo en segundo plano, reconexión automática y detección de pulsos del botón de pánico físico.
+        \item \textbf{Geolocalización Asíncrona:} Configuré \textbf{Fused Location Provider} y Kotlin Coroutines/Flow para obtener coordenadas con alta precisión consumiendo la mínima energía.
+        \item \textbf{Canal de Contingencia SMS:} Programé el mecanismo automático de envío de mensajes de texto con enlace a Google Maps ante escenarios de ausencia de plan de datos.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Lenguaje \& UI:} Kotlin, Jetpack Compose 100\% declarativo.
+        \item \textbf{Arquitectura \& DI:} MVVM + Clean Architecture, Hilt Dependency Injection.
+        \item \textbf{Hardware \& Ubicación:} Android BLE API (BluetoothGatt), Google Fused Location Provider.
+        \item \textbf{Backend \& Concurrencia:} Supabase Kotlin SDK (PostgreSQL Realtime), Coroutines \& StateFlow.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item Activación y transmisión de la alerta de pánico con latencia menor a 1.2 segundos hacia la base de datos en la nube.
+        \item Alta resiliencia operativa gracias al doble canal (Nube Supabase + SMS de socorro).
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Repositorio de GitHub:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.23\textwidth]{panic_1.jpg}\hfill
+    \includegraphics[width=0.23\textwidth]{panic_2.jpg}\hfill
+    \includegraphics[width=0.23\textwidth]{panic_3.jpg}\hfill
+    \includegraphics[width=0.23\textwidth]{panic_4.jpg}
+    \caption{Capturas de Panic Shield 2.0: Activación de emergencia, radar BLE, trazabilidad GPS y estado de alerta.}
+\end{figure}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% PROYECTO 4: SUMAQTEC POS (OFFLINE-FIRST + ROOM + SUPABASE)
+% ------------------------------------------------------------------------------
+\subsection{SumaqTec POS --- Punto de Venta Móvil con Arquitectura Offline-First}
+
+\begin{projectbox}{4. SumaqTec POS}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Android Nativo (Kotlin) & \textbf{Modalidad:} & Proyecto Individual \\
+        \textbf{Estado:} & Finalizado y Probado & \textbf{Rol Principal:} & Desarrollador Android Completo \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Aplicación móvil de punto de venta (POS), facturación rápida y control de inventarios orientada a micro y pequeñas empresas comerciales. Diseñada bajo el principio estricto de \textbf{Offline-First}: todas las operaciones de venta, altas de producto y emisión de tickets se ejecutan localmente sin requerir conectividad a internet; en cuanto el dispositivo recupera acceso a la red, los datos se sincronizan atómicamente con la nube.
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Arquitectura Single Source of Truth (SSOT):} Estructuré el patrón \textit{NetworkBoundResource} donde la base de datos local SQLite (mediante \textbf{Room}) actúa como única fuente de verdad para la interfaz.
+        \item \textbf{Sincronización en Background:} Diseñé e implementé \textit{workers} con \textbf{Android WorkManager} con políticas de reintento exponencial y restricciones de conectividad para garantizar la entrega atómica a \textbf{Supabase}.
+        \item \textbf{Visión Artificial para Escaneo:} Integré \textbf{CameraX} junto con el kit de visión artificial \textbf{Google ML Kit Barcode Scanning}, permitiendo lectura ultrarrápida de códigos de barras de productos comerciales.
+        \item \textbf{Interfaz de Usuario:} Construcción integral de componentes con \textbf{Jetpack Compose}.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Lenguaje \& UI:} Kotlin, Jetpack Compose.
+        \item \textbf{Persistencia \& Sincronización:} Room Database (SQLite), Android WorkManager, Supabase DB.
+        \item \textbf{Hardware \& ML:} CameraX API, Google ML Kit (Barcode Scanning).
+        \item \textbf{Arquitectura:} MVVM, Clean Architecture, Repository Pattern con Coroutines.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item Cero bloqueos en el punto de venta ante pérdidas de señal celular o caídas de Wi-Fi.
+        \item Tiempo de lectura y reconocimiento de código de barras menor a 100 ms en dispositivos de gama media.
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Repositorio de GitHub:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.3\textwidth]{sumaq_1.jpeg}\hspace{1cm}
+    \includegraphics[width=0.3\textwidth]{sumaq_2.jpeg}\hspace{1cm}
+    \includegraphics[width=0.3\textwidth]{sumaq_3.jpeg}
+    \caption{Capturas de SumaqTec POS: Dashboard de ventas, catálogo con lector de barras y módulo de caja.}
+\end{figure}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% PROYECTO 5: DRIVE SAFE IOT (FLUTTER + MQTT + MAPBOX)
+% ------------------------------------------------------------------------------
+\subsection{Drive Safe IoT --- Telemetría Vehicular y Conducción Segura}
+
+\begin{projectbox}{5. Drive Safe IoT}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Cross-Platform (Flutter) & \textbf{Modalidad:} & Proyecto Grupal \\
+        \textbf{Estado:} & Finalizado y Validado & \textbf{Rol Principal:} & Desarrollador Mobile e IoT \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Sistema telemático móvil conectado a sensores inerciales y telemétricos IoT instalados en cabinas vehiculares. Analiza patrones cinemáticos de manejo para detectar frenadas intempestivas, giros peligrosos y excesos de aceleración en tiempo real. Proporciona trazado vectorial interactivo de rutas y genera una puntuación (\textit{score}) de conducción segura.
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Patrón de Gestión de Estado:} Implementé la arquitectura en 3 capas de Flutter utilizando el patrón \textbf{BLoC (Business Logic Component)} para procesar flujos continuos de eventos sensoriales.
+        \item \textbf{Integración Telemática MQTT:} Desarrollé el cliente de mensajería pub/sub para suscribirse a los tópicos de telemetría inercial transmitidos por microcontroladores vehiculares.
+        \item \textbf{Mapas y Renderizado Vectorial:} Integré el SDK de \textbf{Mapbox Maps} para el dibujo en tiempo real de trayectorias vehiculares y marcadores de incidentes viales.
+        \item \textbf{Persistencia Histórica:} Conecté la aplicación con \textbf{Firebase Realtime Database} para almacenar series temporales de velocidad y maniobras.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Framework y Lenguaje:} Flutter, Dart.
+        \item \textbf{Gestor de Estado y Arquitectura:} BLoC Pattern, Clean Architecture (Presentation, Domain, Data).
+        \item \textbf{IoT y Redes:} Protocolo MQTT (Message Queuing Telemetry Transport), Broker Cloud.
+        \item \textbf{Cartografía y Base de Datos:} Mapbox SDK, Firebase Realtime Database.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item Procesamiento reactivo de telemetría sensorial con latencia de renderizado inferior a 200 ms.
+        \item Algoritmo funcional de calificación de hábitos de manejo orientado a la prevención de accidentes.
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Repositorio de GitHub:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.23\textwidth]{drive_1.jpeg}\hfill
+    \includegraphics[width=0.23\textwidth]{drive_2.jpeg}\hfill
+    \includegraphics[width=0.23\textwidth]{drive_3.jpeg}\hfill
+    \includegraphics[width=0.23\textwidth]{drive_4.jpeg}
+    \caption{Capturas de Drive Safe IoT: Panel de control, cartografía con Mapbox, score de conducción y telemetría.}
+\end{figure}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% PROYECTO 6: UNSA CREDIT SYSTEM (GAMIFICACIÓN Y MÉRITO ESTUDIANTIL)
+% ------------------------------------------------------------------------------
+\subsection{UNSA Credit System --- Gamificación del Mérito Estudiantil}
+
+\begin{projectbox}{6. UNSA Credit System}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Cross-Platform (Flutter) & \textbf{Modalidad:} & Proyecto Grupal \\
+        \textbf{Estado:} & Finalizado & \textbf{Rol Principal:} & Desarrollador Frontend Mobile \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Plataforma móvil diseñada para la comunidad de la Universidad Nacional de San Agustín con el objetivo de fomentar e incentivar conductas académicas, éticas y extracurriculares ejemplares. A través de un sistema transparente de créditos y gamificación, los estudiantes pueden monitorear sus competencias mediante gráficos de radar, consultar el ranking por facultades y canjear reconocimientos.
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Diseño Visual e Implementación UI:} Desarrollé las pantallas completas bajo los estándares de \textbf{Material Design 3} (Material You), con tipografía armónica y soporte visual adaptativo.
+        \item \textbf{Gráficos de Desempeño:} Integré la librería \textbf{FL Chart} para generar gráficos multidimensionales de radar que representan las facetas cívicas y académicas de cada alumno.
+        \item \textbf{Capa de Negocio y Estado:} Implementé la arquitectura modular soportada por el gestor de estado \textbf{Provider} para separar la lógica de autenticación, tienda de beneficios y ranking.
+        \item \textbf{Servicios Serverless:} Modelé colecciones en \textbf{Firebase Firestore} con reglas de seguridad estrictas y auditoría de asignación de créditos.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Lenguaje \& Framework:} Flutter, Dart.
+        \item \textbf{Backend Serverless:} Cloud Firestore, Firebase Authentication.
+        \item \textbf{Librerías \& UI:} Material Design 3, FL Chart (Radar Graphs), Provider.
+        \item \textbf{Enfoque Metodológico:} Gamificación orientada a la formación integral universitaria.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item Aplicación con sincronización instantánea y fluidez visual en dispositivos Android y emuladores.
+        \item Presentación de un modelo de incentivo estudiantil escalable para su adopción institucional.
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Repositorio de GitHub:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.23\textwidth]{unsa_1.png}\hfill
+    \includegraphics[width=0.23\textwidth]{unsa_2.png}\hfill
+    \includegraphics[width=0.23\textwidth]{unsa_3.png}\hfill
+    \includegraphics[width=0.23\textwidth]{unsa_4.png}
+    \caption{Capturas de UNSA Credit System: Dashboard de usuario, gráfico de radar, leaderboard y canje de méritos.}
+\end{figure}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% PROYECTO 7: CHAT IOT CON MQTT (PROTOCOLOS LIGEROS Y CONCURRENCIA)
+% ------------------------------------------------------------------------------
+\subsection{Chat IoT con MQTT --- Mensajería Instantánea Ultraliviana}
+
+\begin{projectbox}{7. Chat IoT con MQTT}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Android Nativo (Kotlin) & \textbf{Modalidad:} & Proyecto Individual \\
+        \textbf{Estado:} & Finalizado y Validado & \textbf{Rol Principal:} & Desarrollador Android y Redes IoT \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Aplicación móvil nativa Android diseñada para la transmisión de mensajería instantánea de alta eficiencia en entornos de baja cobertura celular o ancho de banda restringido. Sustituye arquitecturas pesadas basadas en HTTP o WebSockets por el protocolo ligero de telemetría \textbf{MQTT} sobre el broker en la nube HiveMQ Cloud con cifrado de transporte seguro (TLS).
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Cliente MQTT Robusto:} Implementé el cliente de conexión asíncrono utilizando la librería \textbf{Eclipse Paho Android}, gestionando suscripciones dinámicas a tópicos por canal.
+        \item \textbf{Servicio en Background Resiliente:} Diseñé un \textit{Android Foreground Service} con corrutinas de Kotlin para asegurar la recepción de mensajes aun con la app en segundo plano y reconexión automática con \textit{Keep-Alive}.
+        \item \textbf{Manejo de Calidad de Servicio (QoS):} Configuré políticas de entrega con niveles QoS 1 y mensajes testamentarios \textit{Last Will and Testament (LWT)} para monitoreo en vivo del estado de los participantes.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Lenguaje y Plataforma:} Kotlin, Android SDK.
+        \item \textbf{Protocolo \& Broker:} MQTT v3.1.1, Eclipse Paho Client, HiveMQ Cloud Broker (TLS).
+        \item \textbf{Concurrencia:} Kotlin Coroutines, Android Background Services, StateFlow.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item Reducción comprobada de más del 60\% en el consumo de datos de red en comparación con APIs REST tradicionales.
+        \item Conexión ultra estable y entrega de paquetes garantizada en redes móviles 2G/3G y zonas rurales.
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Repositorio de GitHub:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.35\textwidth]{chat_1.jpeg}\hspace{1.5cm}
+    \includegraphics[width=0.35\textwidth]{chat_2.jpeg}
+    \caption{Capturas del Chat IoT con MQTT: Conexión cifrada a HiveMQ y sala de mensajería bidireccional.}
+\end{figure}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% PROYECTO 8: EDIFICACIONES HISTÓRICAS (PATRIMONIO DE AREQUIPA)
+% ------------------------------------------------------------------------------
+\subsection{Edificaciones Históricas --- Patrimonio Cultural de Arequipa}
+
+\begin{projectbox}{8. Edificaciones Históricas de Arequipa}
+    \begin{tabularx}{\textwidth}{@{}l X l X@{}}
+        \textbf{Plataforma:} & Android Nativo (Java) & \textbf{Modalidad:} & Proyecto Grupal \\
+        \textbf{Estado:} & Finalizado y Aprobado & \textbf{Rol Principal:} & Desarrollador Android \\
+    \end{tabularx}
+    \vspace{6pt}
+    \hrule
+    \vspace{6pt}
+
+    \textbf{\large 1. Breve descripción:}
+    \begin{quote}
+        Aplicación móvil nativa Android concebida para la difusión, valorización y exploración del patrimonio arquitectónico de la ciudad de Arequipa. Presenta reseñas históricas detalladas, fichas técnicas con año de construcción y estilos de edificación, catálogo fotográfico en alta definición y navegación geográfica asistida mediante mapas interactivos con geolocalización.
+    \end{quote}
+
+    \textbf{\large 2. Participación y responsabilidad:}
+    \begin{itemize}
+        \item \textbf{Persistencia de Datos Offline:} Diseñé y creé la base de datos relacional local con \textbf{Room Database (SQLite)}, precargando el inventario histórico para consulta sin conexión a internet.
+        \item \textbf{Integración de Mapas:} Conecté la \textbf{Google Maps API} para la colocación de marcadores personalizados y filtrado por cercanía geográfica al monumento.
+        \item \textbf{Navegación e Interfaz de Usuario:} Estructuré la navegación mediante el patrón de \textit{Activities} y \textit{Fragments} desacoplados con componentes de Material Design en XML.
+    \end{itemize}
+
+    \textbf{\large 3. Tecnologías, herramientas y métodos utilizados:}
+    \begin{itemize}
+        \item \textbf{Lenguaje y Plataforma:} Java, Android SDK.
+        \item \textbf{Cartografía y Persistencia:} Google Maps Platform SDK, SQLite con Room ORM.
+        \item \textbf{Interfaz de Usuario:} Android XML Layouts, Material Design Components.
+    \end{itemize}
+
+    \textbf{\large 4. Resultado obtenido:}
+    \begin{itemize}
+        \item Herramienta funcional de turismo cultural con carga fluida de más de 20 monumentos coloniales de Arequipa y disponibilidad 100\% fuera de línea.
+    \end{itemize}
+
+    \textbf{\large 5. Enlaces de consulta:}
+    \begin{itemize}
+        \item \textbf{Repositorio de GitHub:} \url{https://github.com/RutbelCarlosTC}
+    \end{itemize}
+\end{projectbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.23\textwidth]{edif_1.jpeg}\hfill
+    \includegraphics[width=0.23\textwidth]{edif_2.jpeg}\hfill
+    \includegraphics[width=0.23\textwidth]{edif_3.jpeg}\hfill
+    \includegraphics[width=0.23\textwidth]{edif_4.jpeg}
+    \caption{Capturas de Edificaciones Históricas: Portada, mapa interactivo, catálogo y ficha descriptiva del monumento.}
+\end{figure}
+
+\newpage
+
+% ==============================================================================
+% MATRIZ COMPARATIVA Y CONCLUSIONES
+% ==============================================================================
+\section{Matriz Resumen de Competencias Técnicas}
+
+A continuación, se resume la correspondencia entre los trabajos seleccionados, sus arquitecturas y las áreas de competencia técnica demostradas:
+
+\vspace{0.3cm}
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{p{3.2cm} p{2.8cm} p{3.2cm} X}
+        \toprule
+        \textbf{Proyecto} & \textbf{Plataforma / Stack} & \textbf{Arquitectura} & \textbf{Competencia Destacada} \\
+        \midrule
+        \textbf{ConoceT} & Flutter, Dart, Hive & Modular + Offline-First & Publicado en Google Play (CEPRUNSA), persistencia NoSQL local. \\
+        \addlinespace
+        \textbf{UNSA Market} & React Native, Expo, TS & Tabs/Stacks Navigation & Publicado en Google Play, marketplace universitario y autenticación. \\
+        \addlinespace
+        \textbf{Panic Shield 2.0} & Kotlin, Jetpack Compose & MVVM + Clean Arch (3 capas) & Integración hardware BLE, Fused Location GPS y backend Supabase. \\
+        \addlinespace
+        \textbf{SumaqTec POS} & Kotlin, Compose, Room & Offline-First (SSOT) + WorkManager & Visión artificial (ML Kit Barcode), sincronización en segundo plano. \\
+        \addlinespace
+        \textbf{Drive Safe IoT} & Flutter, BLoC, MQTT & Clean 3-Tier Architecture & Telemetría sensorial en tiempo real, Mapbox SDK y score vial. \\
+        \addlinespace
+        \textbf{UNSA Credit} & Flutter, Provider & Modular Domain-Driven & Gamificación, Material Design 3, radar charts con FL Chart. \\
+        \addlinespace
+        \textbf{Chat IoT MQTT} & Kotlin, Android SDK & Pub/Sub Client-Broker & Conectividad en baja cobertura celular, QoS y seguridad TLS. \\
+        \addlinespace
+        \textbf{Edificaciones Hist.} & Java, Android SDK & Activities + Fragments & Persistencia relacional Room SQLite y mapas georreferenciados. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Matriz consolidada de proyectos móviles y competencias de ingeniería.}
+\end{table}
+
+\vspace{0.8cm}
+\section{Conclusiones y Declaración de Originalidad}
+
+Los proyectos presentados en este documento reflejan un dominio balanceado entre:
+\begin{enumerate}
+    \item \textbf{Desarrollo Nativo y Multiplataforma:} Capacidad comprobada para implementar soluciones tanto en tecnologías nativas (\textbf{Kotlin}, \textbf{Java}) como multiplataforma de vanguardia (\textbf{Flutter}, \textbf{React Native}).
+    \item \textbf{Ingeniería de Software Robusta:} Aplicación rigurosa de patrones de diseño arquitectónico reconocidos en la industria (\textbf{Clean Architecture}, \textbf{MVVM}, \textbf{BLoC}, \textbf{Repository Pattern}).
+    \item \textbf{Sistemas en Producción:} Capacidad no solo de desarrollo conceptual, sino de despliegue, cumplimiento de directivas de seguridad y publicación en tiendas oficiales como \textbf{Google Play Store}.
+    \item \textbf{Internet de las Cosas y Tolerancia a Fallos:} Habilidad para integrar hardware periférico mediante \textbf{BLE}, optimizar protocolos de red con \textbf{MQTT}, y construir sistemas confiables bajo la filosofía \textbf{Offline-First}.
+\end{enumerate}
+
+\vspace{1.2cm}
+\begin{flushright}
+    \begin{tabular}{c}
+        \rule{6cm}{0.4pt}\\
+        \textbf{Rutbel Carlos Ttito Campos}\\
+        C.I. / Código Universitario\\
+        Escuela Profesional de Ingeniería de Sistemas\\
+        Universidad Nacional de San Agustín de Arequipa
+    \end{tabular}
+\end{flushright}
+
+\end{document}
